@@ -1,0 +1,1 @@
+genhtml coverage_clean.info --output-directory coverage_report_clean --title 'LR3 — Покрытие кода'

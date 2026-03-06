@@ -1,0 +1,5 @@
+/home/rostislav/Загрузки/Прога3/LR3/lr3_2_tests/CMakeFiles/lr3_tests.dir
+/home/rostislav/Загрузки/Прога3/LR3/lr3_2_tests/CMakeFiles/coverage.dir
+/home/rostislav/Загрузки/Прога3/LR3/lr3_2_tests/CMakeFiles/test.dir
+/home/rostislav/Загрузки/Прога3/LR3/lr3_2_tests/CMakeFiles/edit_cache.dir
+/home/rostislav/Загрузки/Прога3/LR3/lr3_2_tests/CMakeFiles/rebuild_cache.dir

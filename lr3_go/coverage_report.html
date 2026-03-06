@@ -1,0 +1,1446 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>structs: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">lr3_go/structs/binary_tree.go (98.9%)</option>
+				
+				<option value="file1">lr3_go/structs/double_linked_list.go (98.4%)</option>
+				
+				<option value="file2">lr3_go/structs/dynamic_array.go (97.0%)</option>
+				
+				<option value="file3">lr3_go/structs/fifo_queue.go (98.1%)</option>
+				
+				<option value="file4">lr3_go/structs/hash_set.go (94.5%)</option>
+				
+				<option value="file5">lr3_go/structs/lifo_stack.go (97.9%)</option>
+				
+				<option value="file6">lr3_go/structs/linked_list.go (91.7%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package structs
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+        "strconv"
+)
+
+// TreeNode represents a node in the BinaryTree
+type TreeNode struct {
+        Key        int
+        LeftChild  *TreeNode
+        RightChild *TreeNode
+}
+
+// BinaryTree is a Go implementation of a binary search tree (integer keys)
+type BinaryTree struct {
+        RootNode *TreeNode
+}
+
+// NewBinaryTree creates an empty BinaryTree
+func NewBinaryTree() *BinaryTree <span class="cov8" title="1">{
+        return &amp;BinaryTree{
+                RootNode: nil,
+        }
+}</span>
+
+// Clear removes all elements from the tree
+func (bt *BinaryTree) Clear() <span class="cov8" title="1">{
+        bt.RootNode = nil
+}</span>
+
+// Insert adds a new value to the tree
+func (bt *BinaryTree) Insert(value int) <span class="cov8" title="1">{
+        bt.RootNode = bt.insertRecursive(bt.RootNode, value)
+}</span>
+
+func (bt *BinaryTree) insertRecursive(node *TreeNode, value int) *TreeNode <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return &amp;TreeNode{Key: value}
+        }</span>
+        <span class="cov8" title="1">if value &lt; node.Key </span><span class="cov8" title="1">{
+                node.LeftChild = bt.insertRecursive(node.LeftChild, value)
+        }</span> else<span class="cov8" title="1"> if value &gt; node.Key </span><span class="cov8" title="1">{
+                node.RightChild = bt.insertRecursive(node.RightChild, value)
+        }</span>
+        <span class="cov8" title="1">return node</span>
+}
+
+// Search checks if a value exists in the tree
+func (bt *BinaryTree) Search(value int) bool <span class="cov8" title="1">{
+        return bt.searchRecursive(bt.RootNode, value) != nil
+}</span>
+
+func (bt *BinaryTree) searchRecursive(node *TreeNode, value int) *TreeNode <span class="cov8" title="1">{
+        if node == nil || node.Key == value </span><span class="cov8" title="1">{
+                return node
+        }</span>
+        <span class="cov8" title="1">if value &lt; node.Key </span><span class="cov8" title="1">{
+                return bt.searchRecursive(node.LeftChild, value)
+        }</span>
+        <span class="cov8" title="1">return bt.searchRecursive(node.RightChild, value)</span>
+}
+
+func (bt *BinaryTree) findMin(node *TreeNode) *TreeNode <span class="cov8" title="1">{
+        for node.LeftChild != nil </span><span class="cov0" title="0">{
+                node = node.LeftChild
+        }</span>
+        <span class="cov8" title="1">return node</span>
+}
+
+// Remove deletes a value from the tree
+func (bt *BinaryTree) Remove(value int) <span class="cov8" title="1">{
+        bt.RootNode = bt.removeRecursive(bt.RootNode, value)
+}</span>
+
+func (bt *BinaryTree) removeRecursive(node *TreeNode, value int) *TreeNode <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">if value &lt; node.Key </span><span class="cov8" title="1">{
+                node.LeftChild = bt.removeRecursive(node.LeftChild, value)
+        }</span> else<span class="cov8" title="1"> if value &gt; node.Key </span><span class="cov8" title="1">{
+                node.RightChild = bt.removeRecursive(node.RightChild, value)
+        }</span> else<span class="cov8" title="1"> {
+                if node.LeftChild == nil </span><span class="cov8" title="1">{
+                        return node.RightChild
+                }</span> else<span class="cov8" title="1"> if node.RightChild == nil </span><span class="cov8" title="1">{
+                        return node.LeftChild
+                }</span>
+
+                <span class="cov8" title="1">temp := bt.findMin(node.RightChild)
+                node.Key = temp.Key
+                node.RightChild = bt.removeRecursive(node.RightChild, temp.Key)</span>
+        }
+        <span class="cov8" title="1">return node</span>
+}
+
+// PrintInOrder prints the tree nodes in ascending order
+func (bt *BinaryTree) PrintInOrder() <span class="cov8" title="1">{
+        bt.inorderRecursive(bt.RootNode)
+        fmt.Println()
+}</span>
+
+func (bt *BinaryTree) inorderRecursive(node *TreeNode) <span class="cov8" title="1">{
+        if node != nil </span><span class="cov8" title="1">{
+                bt.inorderRecursive(node.LeftChild)
+                fmt.Printf("%d ", node.Key)
+                bt.inorderRecursive(node.RightChild)
+        }</span>
+}
+
+// PrintStructure prints the tree in a visual format
+func (bt *BinaryTree) PrintStructure() <span class="cov8" title="1">{
+        bt.printTreeRecursive(bt.RootNode, 0)
+}</span>
+
+func (bt *BinaryTree) printTreeRecursive(node *TreeNode, space int) <span class="cov8" title="1">{
+        const count = 5
+        if node == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">space += count
+        bt.printTreeRecursive(node.RightChild, space)
+
+        fmt.Println()
+        for i := count; i &lt; space; i++ </span><span class="cov8" title="1">{
+                fmt.Print(" ")
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("%d\n", node.Key)
+
+        bt.printTreeRecursive(node.LeftChild, space)</span>
+}
+
+// PrintNodesWithTwoChildren prints nodes that have both left and right children
+func (bt *BinaryTree) PrintNodesWithTwoChildren() <span class="cov8" title="1">{
+        bt.printTwoChildrenRecursive(bt.RootNode)
+        fmt.Println()
+}</span>
+
+func (bt *BinaryTree) printTwoChildrenRecursive(node *TreeNode) <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if node.LeftChild != nil &amp;&amp; node.RightChild != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%d ", node.Key)
+        }</span>
+        <span class="cov8" title="1">bt.printTwoChildrenRecursive(node.LeftChild)
+        bt.printTwoChildrenRecursive(node.RightChild)</span>
+}
+
+// IsFull checks whether every node has either 0 or 2 children
+func (bt *BinaryTree) IsFull() bool <span class="cov8" title="1">{
+        return bt.isFullRecursive(bt.RootNode)
+}</span>
+
+func (bt *BinaryTree) isFullRecursive(node *TreeNode) bool <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        <span class="cov8" title="1">if node.LeftChild == nil &amp;&amp; node.RightChild == nil </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        <span class="cov8" title="1">if node.LeftChild != nil &amp;&amp; node.RightChild != nil </span><span class="cov8" title="1">{
+                return bt.isFullRecursive(node.LeftChild) &amp;&amp; bt.isFullRecursive(node.RightChild)
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+// ReadFile populates the tree from a text file
+func (bt *BinaryTree) ReadFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ERR: Cannot open %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        bt.Clear()
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                line := scanner.Text()
+                if line != "" </span><span class="cov8" title="1">{
+                        val, err := strconv.Atoi(line)
+                        if err == nil </span><span class="cov8" title="1">{
+                                bt.Insert(val)
+                        }</span>
+                }
+        }
+}
+
+// WriteFile writes the tree to a text file (in-order)
+func (bt *BinaryTree) WriteFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        bt.writeRecursive(bt.RootNode, writer)
+        writer.Flush()</span>
+}
+
+func (bt *BinaryTree) writeRecursive(node *TreeNode, writer *bufio.Writer) <span class="cov8" title="1">{
+        if node != nil </span><span class="cov8" title="1">{
+                bt.writeRecursive(node.LeftChild, writer)
+                fmt.Fprintln(writer, node.Key)
+                bt.writeRecursive(node.RightChild, writer)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package structs
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+)
+
+// DNode represents an element in the DoubleLinkedList
+type DNode struct {
+        Info    string
+        PrevPtr *DNode
+        NextPtr *DNode
+}
+
+// DoubleLinkedList is a Go implementation of a doubly linked list
+type DoubleLinkedList struct {
+        FirstNode *DNode
+        LastNode  *DNode
+}
+
+// NewDoubleLinkedList creates an empty DoubleLinkedList
+func NewDoubleLinkedList() *DoubleLinkedList <span class="cov8" title="1">{
+        return &amp;DoubleLinkedList{
+                FirstNode: nil,
+                LastNode:  nil,
+        }
+}</span>
+
+// IsEmpty returns true if the list is empty
+func (dll *DoubleLinkedList) IsEmpty() bool <span class="cov8" title="1">{
+        return dll.FirstNode == nil
+}</span>
+
+// Clear removes all elements from the list
+func (dll *DoubleLinkedList) Clear() <span class="cov8" title="1">{
+        dll.FirstNode = nil
+        dll.LastNode = nil
+}</span>
+
+// AddFront adds a new element to the beginning of the list
+func (dll *DoubleLinkedList) AddFront(value string) <span class="cov8" title="1">{
+        newNode := &amp;DNode{
+                Info:    value,
+                PrevPtr: nil,
+                NextPtr: dll.FirstNode,
+        }
+
+        if dll.FirstNode != nil </span><span class="cov8" title="1">{
+                dll.FirstNode.PrevPtr = newNode
+        }</span>
+        <span class="cov8" title="1">dll.FirstNode = newNode
+
+        if dll.LastNode == nil </span><span class="cov8" title="1">{
+                dll.LastNode = newNode
+        }</span>
+}
+
+// AddBack adds a new element to the end of the list
+func (dll *DoubleLinkedList) AddBack(value string) <span class="cov8" title="1">{
+        newNode := &amp;DNode{
+                Info:    value,
+                PrevPtr: dll.LastNode,
+                NextPtr: nil,
+        }
+
+        if dll.LastNode != nil </span><span class="cov8" title="1">{
+                dll.LastNode.NextPtr = newNode
+        }</span>
+        <span class="cov8" title="1">dll.LastNode = newNode
+
+        if dll.FirstNode == nil </span><span class="cov8" title="1">{
+                dll.FirstNode = newNode
+        }</span>
+}
+
+// InsertAfter inserts a new value after the specified target value
+func (dll *DoubleLinkedList) InsertAfter(targetValue, newValue string) bool <span class="cov8" title="1">{
+        current := dll.FirstNode
+        for current != nil &amp;&amp; current.Info != targetValue </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current != nil </span><span class="cov8" title="1">{
+                newNode := &amp;DNode{
+                        Info:    newValue,
+                        PrevPtr: current,
+                        NextPtr: current.NextPtr,
+                }
+
+                if current.NextPtr != nil </span><span class="cov8" title="1">{
+                        current.NextPtr.PrevPtr = newNode
+                }</span> else<span class="cov8" title="1"> {
+                        dll.LastNode = newNode
+                }</span>
+                <span class="cov8" title="1">current.NextPtr = newNode
+                return true</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// InsertBefore inserts a new value before the specified target value
+func (dll *DoubleLinkedList) InsertBefore(targetValue, newValue string) bool <span class="cov8" title="1">{
+        current := dll.FirstNode
+        for current != nil &amp;&amp; current.Info != targetValue </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current != nil </span><span class="cov8" title="1">{
+                newNode := &amp;DNode{
+                        Info:    newValue,
+                        PrevPtr: current.PrevPtr,
+                        NextPtr: current,
+                }
+
+                if current.PrevPtr != nil </span><span class="cov0" title="0">{
+                        current.PrevPtr.NextPtr = newNode
+                }</span> else<span class="cov8" title="1"> {
+                        dll.FirstNode = newNode
+                }</span>
+                <span class="cov8" title="1">current.PrevPtr = newNode
+                return true</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// RemoveFront removes the first element
+func (dll *DoubleLinkedList) RemoveFront() <span class="cov8" title="1">{
+        if dll.FirstNode == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">dll.FirstNode = dll.FirstNode.NextPtr
+
+        if dll.FirstNode != nil </span><span class="cov8" title="1">{
+                dll.FirstNode.PrevPtr = nil
+        }</span> else<span class="cov8" title="1"> {
+                dll.LastNode = nil
+        }</span>
+}
+
+// RemoveBack removes the last element
+func (dll *DoubleLinkedList) RemoveBack() <span class="cov8" title="1">{
+        if dll.LastNode == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">dll.LastNode = dll.LastNode.PrevPtr
+
+        if dll.LastNode != nil </span><span class="cov8" title="1">{
+                dll.LastNode.NextPtr = nil
+        }</span> else<span class="cov8" title="1"> {
+                dll.FirstNode = nil
+        }</span>
+}
+
+// RemoveAfter removes the node following the target value
+func (dll *DoubleLinkedList) RemoveAfter(targetValue string) bool <span class="cov8" title="1">{
+        current := dll.FirstNode
+        for current != nil &amp;&amp; current.Info != targetValue </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current != nil &amp;&amp; current.NextPtr != nil </span><span class="cov8" title="1">{
+                nodeToDelete := current.NextPtr
+
+                current.NextPtr = nodeToDelete.NextPtr
+                if nodeToDelete.NextPtr != nil </span><span class="cov8" title="1">{
+                        nodeToDelete.NextPtr.PrevPtr = current
+                }</span> else<span class="cov8" title="1"> {
+                        dll.LastNode = current
+                }</span>
+                <span class="cov8" title="1">return true</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// RemoveBefore removes the node preceding the target value
+func (dll *DoubleLinkedList) RemoveBefore(targetValue string) bool <span class="cov8" title="1">{
+        current := dll.FirstNode
+        for current != nil &amp;&amp; current.Info != targetValue </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current != nil &amp;&amp; current.PrevPtr != nil </span><span class="cov8" title="1">{
+                nodeToDelete := current.PrevPtr
+
+                current.PrevPtr = nodeToDelete.PrevPtr
+                if nodeToDelete.PrevPtr != nil </span><span class="cov8" title="1">{
+                        nodeToDelete.PrevPtr.NextPtr = current
+                }</span> else<span class="cov8" title="1"> {
+                        dll.FirstNode = current
+                }</span>
+                <span class="cov8" title="1">return true</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// RemoveValue removes all nodes containing the specified value
+func (dll *DoubleLinkedList) RemoveValue(value string) <span class="cov8" title="1">{
+        current := dll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Info == value </span><span class="cov8" title="1">{
+                        tempNext := current.NextPtr
+
+                        if current.PrevPtr != nil </span><span class="cov8" title="1">{
+                                current.PrevPtr.NextPtr = current.NextPtr
+                        }</span> else<span class="cov8" title="1"> {
+                                dll.FirstNode = current.NextPtr
+                        }</span>
+
+                        <span class="cov8" title="1">if current.NextPtr != nil </span><span class="cov8" title="1">{
+                                current.NextPtr.PrevPtr = current.PrevPtr
+                        }</span> else<span class="cov8" title="1"> {
+                                dll.LastNode = current.PrevPtr
+                        }</span>
+
+                        <span class="cov8" title="1">current = tempNext</span>
+                } else<span class="cov8" title="1"> {
+                        current = current.NextPtr
+                }</span>
+        }
+}
+
+// Contains checks if a value exists in the list
+func (dll *DoubleLinkedList) Contains(value string) bool <span class="cov8" title="1">{
+        current := dll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Info == value </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">current = current.NextPtr</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// ShowForward prints the list forwards
+func (dll *DoubleLinkedList) ShowForward() <span class="cov8" title="1">{
+        fmt.Print("Двусвязный список (вперед): ")
+        current := dll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s &lt;-&gt; ", current.Info)
+                current = current.NextPtr
+        }</span>
+        <span class="cov8" title="1">fmt.Println("NULL")</span>
+}
+
+// ShowBackward prints the list backwards
+func (dll *DoubleLinkedList) ShowBackward() <span class="cov8" title="1">{
+        fmt.Print("Двусвязный список (назад): ")
+        current := dll.LastNode
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s &lt;-&gt; ", current.Info)
+                current = current.PrevPtr
+        }</span>
+        <span class="cov8" title="1">fmt.Println("NULL")</span>
+}
+
+// ReadFile populates the list from a text file
+func (dll *DoubleLinkedList) ReadFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу открыть файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        dll.Clear()
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                line := scanner.Text()
+                if line != "" </span><span class="cov8" title="1">{
+                        dll.AddBack(line)
+                }</span>
+        }
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Ошибка чтения файла %s\n", filename)
+        }</span>
+}
+
+// WriteFile writes the list to a text file
+func (dll *DoubleLinkedList) WriteFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу создать файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        current := dll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(writer, current.Info)
+                current = current.NextPtr
+        }</span>
+        <span class="cov8" title="1">writer.Flush()</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package structs
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+)
+
+// DynamicArray is a Go implementation of the C++ DynamicArray class.
+type DynamicArray struct {
+        elements []string
+        count    int
+        maxSize  int
+}
+
+// NewDynamicArray creates a new DynamicArray with an optional starting capacity.
+func NewDynamicArray(startSize ...int) *DynamicArray <span class="cov8" title="1">{
+        size := 10
+        if len(startSize) &gt; 0 &amp;&amp; startSize[0] &gt; 0 </span><span class="cov8" title="1">{
+                size = startSize[0]
+        }</span>
+        <span class="cov8" title="1">return &amp;DynamicArray{
+                elements: make([]string, size),
+                count:    0,
+                maxSize:  size,
+        }</span>
+}
+
+// resize is a private helper method to grow the array.
+func (da *DynamicArray) resize(newSize int) <span class="cov8" title="1">{
+        newElements := make([]string, newSize)
+        copy(newElements, da.elements[:da.count])
+        da.elements = newElements
+        da.maxSize = newSize
+}</span>
+
+// Push adds a new string to the end of the array.
+func (da *DynamicArray) Push(value string) <span class="cov8" title="1">{
+        if da.count &gt;= da.maxSize </span><span class="cov8" title="1">{
+                da.resize(da.maxSize * 2)
+        }</span>
+        <span class="cov8" title="1">da.elements[da.count] = value
+        da.count++</span>
+}
+
+// InsertAt inserts a string at the specified position.
+func (da *DynamicArray) InsertAt(position int, value string) <span class="cov8" title="1">{
+        if position &lt; 0 || position &gt; da.count </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Позиция вне границ массива!")
+                return
+        }</span>
+        <span class="cov8" title="1">if da.count &gt;= da.maxSize </span><span class="cov0" title="0">{
+                da.resize(da.maxSize * 2)
+        }</span>
+        // Shift elements to the right
+        <span class="cov8" title="1">for i := da.count; i &gt; position; i-- </span><span class="cov8" title="1">{
+                da.elements[i] = da.elements[i-1]
+        }</span>
+        <span class="cov8" title="1">da.elements[position] = value
+        da.count++</span>
+}
+
+// Get returns the string at the specified position.
+func (da *DynamicArray) Get(position int) string <span class="cov8" title="1">{
+        if position &lt; 0 || position &gt;= da.count </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Позиция вне границ массива!")
+                return ""
+        }</span>
+        <span class="cov8" title="1">return da.elements[position]</span>
+}
+
+// RemoveAt removes the string at the specified position.
+func (da *DynamicArray) RemoveAt(position int) <span class="cov8" title="1">{
+        if position &lt; 0 || position &gt;= da.count </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Позиция вне границ массива!")
+                return
+        }</span>
+        // Shift elements to the left
+        <span class="cov8" title="1">for i := position; i &lt; da.count-1; i++ </span><span class="cov8" title="1">{
+                da.elements[i] = da.elements[i+1]
+        }</span>
+        // Clear the last element to prevent memory leak
+        <span class="cov8" title="1">da.elements[da.count-1] = ""
+        da.count--</span>
+}
+
+// Set replaces the string at the specified position.
+func (da *DynamicArray) Set(position int, value string) <span class="cov8" title="1">{
+        if position &lt; 0 || position &gt;= da.count </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Позиция вне границ массива!")
+                return
+        }</span>
+        <span class="cov8" title="1">da.elements[position] = value</span>
+}
+
+// Size returns the current number of elements.
+func (da *DynamicArray) Size() int <span class="cov8" title="1">{
+        return da.count
+}</span>
+
+// IsEmpty returns true if there are no elements.
+func (da *DynamicArray) IsEmpty() bool <span class="cov8" title="1">{
+        return da.count == 0
+}</span>
+
+// Clear removes all elements and resets capacity.
+func (da *DynamicArray) Clear() <span class="cov8" title="1">{
+        da.count = 0
+        da.maxSize = 10
+        da.elements = make([]string, da.maxSize)
+}</span>
+
+// Display prints the array elements to standard output.
+func (da *DynamicArray) Display() <span class="cov8" title="1">{
+        fmt.Printf("Динамический массив [%d]: ", da.count)
+        for i := 0; i &lt; da.count; i++ </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", da.elements[i])
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+
+// ReadFile reads elements from a text file, line by line.
+func (da *DynamicArray) ReadFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу открыть файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        da.Clear()
+
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                line := scanner.Text()
+                if line != "" </span><span class="cov8" title="1">{
+                        da.Push(line)
+                }</span>
+        }
+
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Ошибка чтения файла %s\n", filename)
+        }</span>
+}
+
+// WriteFile writes the array elements to a text file.
+func (da *DynamicArray) WriteFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу создать файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        for i := 0; i &lt; da.count; i++ </span><span class="cov8" title="1">{
+                fmt.Fprintln(writer, da.elements[i])
+        }</span>
+        <span class="cov8" title="1">writer.Flush()</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package structs
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+)
+
+// QueueNode represents an element in the FifoQueue
+type QueueNode struct {
+        Data string
+        Next *QueueNode
+}
+
+// FifoQueue is a Go implementation of a FIFO queue
+type FifoQueue struct {
+        FrontPtr *QueueNode
+        RearPtr  *QueueNode
+}
+
+// NewFifoQueue creates an empty FifoQueue
+func NewFifoQueue() *FifoQueue <span class="cov8" title="1">{
+        return &amp;FifoQueue{
+                FrontPtr: nil,
+                RearPtr:  nil,
+        }
+}</span>
+
+// IsEmpty returns true if the queue is empty
+func (fq *FifoQueue) IsEmpty() bool <span class="cov8" title="1">{
+        return fq.FrontPtr == nil
+}</span>
+
+// Clear removes all elements from the queue
+func (fq *FifoQueue) Clear() <span class="cov8" title="1">{
+        fq.FrontPtr = nil
+        fq.RearPtr = nil
+}</span>
+
+// Enqueue adds a new element to the back of the queue
+func (fq *FifoQueue) Enqueue(value string) <span class="cov8" title="1">{
+        newNode := &amp;QueueNode{
+                Data: value,
+                Next: nil,
+        }
+
+        if fq.RearPtr == nil </span><span class="cov8" title="1">{
+                fq.FrontPtr = newNode
+                fq.RearPtr = newNode
+        }</span> else<span class="cov8" title="1"> {
+                fq.RearPtr.Next = newNode
+                fq.RearPtr = newNode
+        }</span>
+}
+
+// Dequeue removes and returns the front element from the queue
+func (fq *FifoQueue) Dequeue() string <span class="cov8" title="1">{
+        if fq.FrontPtr == nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Очередь пуста!")
+                return ""
+        }</span>
+
+        <span class="cov8" title="1">value := fq.FrontPtr.Data
+        fq.FrontPtr = fq.FrontPtr.Next
+
+        // If queue becomes empty, reset RearPtr
+        if fq.FrontPtr == nil </span><span class="cov8" title="1">{
+                fq.RearPtr = nil
+        }</span>
+
+        <span class="cov8" title="1">return value</span>
+}
+
+// Front returns the front element without removing it
+func (fq *FifoQueue) Front() string <span class="cov8" title="1">{
+        if fq.FrontPtr == nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Очередь пуста!")
+                return ""
+        }</span>
+        <span class="cov8" title="1">return fq.FrontPtr.Data</span>
+}
+
+// Display prints the queue from front to back
+func (fq *FifoQueue) Display() <span class="cov8" title="1">{
+        fmt.Print("Очередь FIFO (спереди назад): ")
+        current := fq.FrontPtr
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", current.Data)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+
+// ReadFile populates the queue from a text file
+func (fq *FifoQueue) ReadFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу открыть файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        fq.Clear()
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                line := scanner.Text()
+                if line != "" </span><span class="cov8" title="1">{
+                        fq.Enqueue(line)
+                }</span>
+        }
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Ошибка чтения файла %s\n", filename)
+        }</span>
+}
+
+// WriteFile writes the queue to a text file
+func (fq *FifoQueue) WriteFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу создать файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        current := fq.FrontPtr
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(writer, current.Data)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">writer.Flush()</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package structs
+
+import (
+        "fmt"
+)
+
+const initialCapacity = 16
+
+// HashNode represents an element in the HashSet bucket chain
+type HashNode struct {
+        Value string
+        Next  *HashNode
+}
+
+// HashSet is a Go implementation of a hash set with chaining
+type HashSet struct {
+        buckets  []*HashNode
+        size     int
+        capacity int
+}
+
+// NewHashSet creates an empty HashSet
+func NewHashSet() *HashSet <span class="cov8" title="1">{
+        return &amp;HashSet{
+                buckets:  make([]*HashNode, initialCapacity),
+                size:     0,
+                capacity: initialCapacity,
+        }
+}</span>
+
+// Clear removes all elements from the set
+func (hs *HashSet) Clear() <span class="cov8" title="1">{
+        hs.buckets = make([]*HashNode, hs.capacity)
+        hs.size = 0
+}</span>
+
+// hashFunction calculates the bucket index for a given string
+func (hs *HashSet) hashFunction(value string) int <span class="cov8" title="1">{
+        var hash uint
+        for i := 0; i &lt; len(value); i++ </span><span class="cov8" title="1">{
+                hash = (hash * 31) + uint(value[i])
+        }</span>
+        <span class="cov8" title="1">return int(hash % uint(hs.capacity))</span>
+}
+
+// resize doubles the capacity and rehashes all elements
+func (hs *HashSet) resize() <span class="cov8" title="1">{
+        newCapacity := hs.capacity * 2
+        newBuckets := make([]*HashNode, newCapacity)
+
+        for i := 0; i &lt; hs.capacity; i++ </span><span class="cov8" title="1">{
+                current := hs.buckets[i]
+                for current != nil </span><span class="cov8" title="1">{
+                        next := current.Next
+
+                        // Calculate new index
+                        var newHash uint
+                        for j := 0; j &lt; len(current.Value); j++ </span><span class="cov8" title="1">{
+                                newHash = (newHash * 31) + uint(current.Value[j])
+                        }</span>
+                        <span class="cov8" title="1">newIndex := int(newHash % uint(newCapacity))
+
+                        // Insert at the beginning of the new bucket
+                        current.Next = newBuckets[newIndex]
+                        newBuckets[newIndex] = current
+
+                        current = next</span>
+                }
+        }
+
+        <span class="cov8" title="1">hs.buckets = newBuckets
+        hs.capacity = newCapacity</span>
+}
+
+// Add inserts a value into the set if it doesn't already exist
+func (hs *HashSet) Add(value string) <span class="cov8" title="1">{
+        if hs.Contains(value) </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        // Resize if load factor &gt;= 0.75
+        <span class="cov8" title="1">if float64(hs.size) &gt;= float64(hs.capacity)*0.75 </span><span class="cov8" title="1">{
+                hs.resize()
+        }</span>
+
+        <span class="cov8" title="1">index := hs.hashFunction(value)
+        hs.buckets[index] = &amp;HashNode{
+                Value: value,
+                Next:  hs.buckets[index],
+        }
+        hs.size++</span>
+}
+
+// Remove deletes a value from the set
+func (hs *HashSet) Remove(value string) bool <span class="cov8" title="1">{
+        index := hs.hashFunction(value)
+        current := hs.buckets[index]
+        var prev *HashNode
+
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Value == value </span><span class="cov8" title="1">{
+                        if prev == nil </span><span class="cov8" title="1">{
+                                hs.buckets[index] = current.Next
+                        }</span> else<span class="cov0" title="0"> {
+                                prev.Next = current.Next
+                        }</span>
+                        <span class="cov8" title="1">hs.size--
+                        return true</span>
+                }
+                <span class="cov0" title="0">prev = current
+                current = current.Next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// Contains checks if a value exists in the set
+func (hs *HashSet) Contains(value string) bool <span class="cov8" title="1">{
+        index := hs.hashFunction(value)
+        current := hs.buckets[index]
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Value == value </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// PrintAll prints all elements in the set
+func (hs *HashSet) PrintAll() <span class="cov8" title="1">{
+        for i := 0; i &lt; hs.capacity; i++ </span><span class="cov8" title="1">{
+                current := hs.buckets[i]
+                for current != nil </span><span class="cov8" title="1">{
+                        fmt.Println(current.Value)
+                        current = current.Next
+                }</span>
+        }
+}
+
+// GetSize returns the number of elements in the set
+func (hs *HashSet) GetSize() int <span class="cov8" title="1">{
+        return hs.size
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package structs
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+)
+
+// StackNode represents an element in the LifoStack
+type StackNode struct {
+        Data string
+        Next *StackNode
+}
+
+// LifoStack is a Go implementation of a LIFO stack
+type LifoStack struct {
+        TopElement *StackNode
+}
+
+// NewLifoStack creates an empty LifoStack
+func NewLifoStack() *LifoStack <span class="cov8" title="1">{
+        return &amp;LifoStack{
+                TopElement: nil,
+        }
+}</span>
+
+// IsEmpty returns true if the stack is empty
+func (ls *LifoStack) IsEmpty() bool <span class="cov8" title="1">{
+        return ls.TopElement == nil
+}</span>
+
+// Clear removes all elements from the stack
+func (ls *LifoStack) Clear() <span class="cov8" title="1">{
+        ls.TopElement = nil
+}</span>
+
+// Push adds a new element to the top of the stack
+func (ls *LifoStack) Push(value string) <span class="cov8" title="1">{
+        ls.TopElement = &amp;StackNode{
+                Data: value,
+                Next: ls.TopElement,
+        }
+}</span>
+
+// Pop removes and returns the top element of the stack
+func (ls *LifoStack) Pop() string <span class="cov8" title="1">{
+        if ls.TopElement == nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Стек пуст!")
+                return ""
+        }</span>
+
+        <span class="cov8" title="1">value := ls.TopElement.Data
+        ls.TopElement = ls.TopElement.Next
+        return value</span>
+}
+
+// Peek returns the top element without removing it
+func (ls *LifoStack) Peek() string <span class="cov8" title="1">{
+        if ls.TopElement == nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(os.Stderr, "ОШИБКА: Стек пуст!")
+                return ""
+        }</span>
+        <span class="cov8" title="1">return ls.TopElement.Data</span>
+}
+
+// Display prints the stack from top to bottom
+func (ls *LifoStack) Display() <span class="cov8" title="1">{
+        fmt.Print("Стек LIFO (сверху вниз): ")
+        current := ls.TopElement
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", current.Data)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+
+// ReadFile populates the stack from a text file
+func (ls *LifoStack) ReadFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу открыть файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        ls.Clear()
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                line := scanner.Text()
+                if line != "" </span><span class="cov8" title="1">{
+                        ls.Push(line)
+                }</span>
+        }
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Ошибка чтения файла %s\n", filename)
+        }</span>
+}
+
+// WriteFile writes the stack to a text file
+func (ls *LifoStack) WriteFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу создать файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        // Using a temporary stack to reverse order for writing (like original C++ code)
+        tempStack := NewLifoStack()
+        current := ls.TopElement
+        for current != nil </span><span class="cov8" title="1">{
+                tempStack.Push(current.Data)
+                current = current.Next
+        }</span>
+
+        <span class="cov8" title="1">writer := bufio.NewWriter(file)
+        for !tempStack.IsEmpty() </span><span class="cov8" title="1">{
+                fmt.Fprintln(writer, tempStack.Pop())
+        }</span>
+        <span class="cov8" title="1">writer.Flush()</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package structs
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+)
+
+// Node represents an element in the LinkedList
+type Node struct {
+        Info    string
+        NextPtr *Node
+}
+
+// LinkedList is a Go implementation of a singly linked list
+type LinkedList struct {
+        FirstNode *Node
+}
+
+// NewLinkedList creates an empty LinkedList
+func NewLinkedList() *LinkedList <span class="cov8" title="1">{
+        return &amp;LinkedList{
+                FirstNode: nil,
+        }
+}</span>
+
+// AddFront adds a new element to the beginning of the list
+func (ll *LinkedList) AddFront(value string) <span class="cov8" title="1">{
+        ll.FirstNode = &amp;Node{
+                Info:    value,
+                NextPtr: ll.FirstNode,
+        }
+}</span>
+
+// AddBack adds a new element to the end of the list
+func (ll *LinkedList) AddBack(value string) <span class="cov8" title="1">{
+        newNode := &amp;Node{
+                Info:    value,
+                NextPtr: nil,
+        }
+        if ll.FirstNode == nil </span><span class="cov8" title="1">{
+                ll.FirstNode = newNode
+                return
+        }</span>
+
+        <span class="cov8" title="1">current := ll.FirstNode
+        for current.NextPtr != nil </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+        <span class="cov8" title="1">current.NextPtr = newNode</span>
+}
+
+// InsertAfter inserts a new value after the specified target value
+func (ll *LinkedList) InsertAfter(targetValue, newValue string) bool <span class="cov8" title="1">{
+        current := ll.FirstNode
+        for current != nil &amp;&amp; current.Info != targetValue </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current != nil </span><span class="cov8" title="1">{
+                current.NextPtr = &amp;Node{
+                        Info:    newValue,
+                        NextPtr: current.NextPtr,
+                }
+                return true
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+// InsertBefore inserts a new value before the specified target value
+func (ll *LinkedList) InsertBefore(targetValue, newValue string) bool <span class="cov8" title="1">{
+        if ll.FirstNode == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ll.FirstNode.Info == targetValue </span><span class="cov8" title="1">{
+                ll.AddFront(newValue)
+                return true
+        }</span>
+
+        <span class="cov8" title="1">current := ll.FirstNode
+        for current.NextPtr != nil &amp;&amp; current.NextPtr.Info != targetValue </span><span class="cov0" title="0">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current.NextPtr != nil </span><span class="cov0" title="0">{
+                current.NextPtr = &amp;Node{
+                        Info:    newValue,
+                        NextPtr: current.NextPtr,
+                }
+                return true
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+// RemoveFront removes the first element
+func (ll *LinkedList) RemoveFront() <span class="cov8" title="1">{
+        if ll.FirstNode == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">ll.FirstNode = ll.FirstNode.NextPtr</span>
+}
+
+// RemoveBack removes the last element
+func (ll *LinkedList) RemoveBack() <span class="cov8" title="1">{
+        if ll.FirstNode == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">if ll.FirstNode.NextPtr == nil </span><span class="cov8" title="1">{
+                ll.FirstNode = nil
+                return
+        }</span>
+
+        <span class="cov8" title="1">current := ll.FirstNode
+        for current.NextPtr.NextPtr != nil </span><span class="cov0" title="0">{
+                current = current.NextPtr
+        }</span>
+        <span class="cov8" title="1">current.NextPtr = nil</span>
+}
+
+// RemoveAfter removes the node following the target value
+func (ll *LinkedList) RemoveAfter(targetValue string) bool <span class="cov8" title="1">{
+        current := ll.FirstNode
+        for current != nil &amp;&amp; current.Info != targetValue </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current != nil &amp;&amp; current.NextPtr != nil </span><span class="cov8" title="1">{
+                current.NextPtr = current.NextPtr.NextPtr
+                return true
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+// RemoveBefore removes the node preceding the target value
+func (ll *LinkedList) RemoveBefore(targetValue string) bool <span class="cov8" title="1">{
+        if ll.FirstNode == nil || ll.FirstNode.Info == targetValue </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ll.FirstNode.NextPtr != nil &amp;&amp; ll.FirstNode.NextPtr.Info == targetValue </span><span class="cov8" title="1">{
+                ll.RemoveFront()
+                return true
+        }</span>
+
+        <span class="cov8" title="1">current := ll.FirstNode
+        for current.NextPtr != nil &amp;&amp; current.NextPtr.NextPtr != nil &amp;&amp; current.NextPtr.NextPtr.Info != targetValue </span><span class="cov0" title="0">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current.NextPtr != nil &amp;&amp; current.NextPtr.NextPtr != nil &amp;&amp; current.NextPtr.NextPtr.Info == targetValue </span><span class="cov8" title="1">{
+                current.NextPtr = current.NextPtr.NextPtr
+                return true
+        }</span>
+        <span class="cov0" title="0">return false</span>
+}
+
+// RemoveValue removes the first node containing the specified value
+func (ll *LinkedList) RemoveValue(value string) <span class="cov8" title="1">{
+        if ll.FirstNode == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">if ll.FirstNode.Info == value </span><span class="cov0" title="0">{
+                ll.RemoveFront()
+                return
+        }</span>
+
+        <span class="cov8" title="1">current := ll.FirstNode
+        for current.NextPtr != nil &amp;&amp; current.NextPtr.Info != value </span><span class="cov8" title="1">{
+                current = current.NextPtr
+        }</span>
+
+        <span class="cov8" title="1">if current.NextPtr != nil </span><span class="cov8" title="1">{
+                current.NextPtr = current.NextPtr.NextPtr
+        }</span>
+}
+
+// Contains checks if a value exists in the list
+func (ll *LinkedList) Contains(value string) bool <span class="cov8" title="1">{
+        current := ll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Info == value </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">current = current.NextPtr</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// Show prints the list to standard output
+func (ll *LinkedList) Show() <span class="cov8" title="1">{
+        fmt.Print("Односвязный список: ")
+        current := ll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s -&gt; ", current.Info)
+                current = current.NextPtr
+        }</span>
+        <span class="cov8" title="1">fmt.Println("NULL")</span>
+}
+
+// IsEmpty returns true if the list is empty
+func (ll *LinkedList) IsEmpty() bool <span class="cov8" title="1">{
+        return ll.FirstNode == nil
+}</span>
+
+// Clear removes all elements from the list
+func (ll *LinkedList) Clear() <span class="cov8" title="1">{
+        ll.FirstNode = nil
+        // In Go, garbage collection handles the detached nodes
+}</span>
+
+// ReadFile populates the list from a text file
+func (ll *LinkedList) ReadFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу открыть файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        ll.Clear()
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                line := scanner.Text()
+                if line != "" </span><span class="cov8" title="1">{
+                        ll.AddBack(line)
+                }</span>
+        }
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Ошибка чтения файла %s\n", filename)
+        }</span>
+}
+
+// WriteFile writes the list to a text file
+func (ll *LinkedList) WriteFile(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Fprintf(os.Stderr, "ОШИБКА: Не могу создать файл %s\n", filename)
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        current := ll.FirstNode
+        for current != nil </span><span class="cov8" title="1">{
+                fmt.Fprintln(writer, current.Info)
+                current = current.NextPtr
+        }</span>
+        <span class="cov8" title="1">writer.Flush()</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
